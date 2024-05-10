@@ -3,7 +3,10 @@ import Head from "next/head";
 import { trpc } from "../utils/trpc";
 
 const Home: NextPage = () => {
-  const hello = trpc.useQuery(["example.hello", { text: "from tRPC" }]);
+  const { data, isLoading } = trpc.useQuery([
+    "example.hello",
+    { text: "from tRPC" },
+  ]);
 
   return (
     <>
@@ -37,9 +40,7 @@ const Home: NextPage = () => {
             </li>
           </ul>
 
-          <div>
-            {hello.data ? <p>{hello.data.greeting}</p> : <p>Loading..</p>}
-          </div>
+          <div>{data ? <p>{data.greeting}</p> : <p>Loading..</p>}</div>
         </div>
       </div>
     </>
