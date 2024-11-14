@@ -1,3 +1,6 @@
+# Originally inspired by Cloudflare Wrangler
+# https://github.com/cloudflare/wrangler2/blob/main/.github/workflows/prereleases.yml
+
 name: Prerelease
 
 on:
@@ -31,7 +34,7 @@ jobs:
         run: pnpm install
 
       - name: Modify package.json version
-        run: node .github/version-script.js
+        run: node .github/version-script-beta.js
 
       - name: Authenticate to NPM
         run: echo "//registry.npmjs.org/:_authToken=${{ secrets.NPM_ACCESS_TOKEN }}" > .npmrc
